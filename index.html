@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Skate Free • Skins da Comunidade (.skts)</title>
+  <style>
+    body { margin:0; font-family: system-ui, sans-serif; background:#071020; color:#fff; padding:24px; }
+    h1 { color:#00dcff; margin-bottom:6px; }
+    .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(280px,1fr)); gap:16px; margin-top:20px; }
+    .card { background:#0d1e3a; border:1px solid #18447e; border-radius:10px; overflow:hidden; padding:14px; }
+    .card img { width:100%; height:180px; object-fit:cover; border-radius:6px; background:#050b16; }
+    .btn { display:inline-block; margin-top:10px; padding:10px 14px; background:#0098ff; color:#fff; text-decoration:none; border-radius:6px; font-weight:700; }
+  </style>
+</head>
+<body>
+  <h1>Skate Free • Packs de Skins (.skts)</h1>
+  <p>Baixe packs de skins da comunidade ou cole o link do arquivo <code>.skts</code> dentro do jogo.</p>
+  <div id="grid" class="grid"></div>
+  <script>
+    fetch('catalog.json').then(r => r.json()).then(data => {
+      const grid = document.getElementById('grid');
+      (data.packs || []).forEach(p => {
+        const el = document.createElement('div');
+        el.className = 'card';
+        el.innerHTML = `<img src="${p.previewUrl}" alt="${p.name}"><h3>${p.name}</h3><p>${p.description}</p><small>${p.author} • ${p.sizeMB} MB</small><br><a class="btn" href="${p.downloadUrl}">Baixar .skts</a>`;
+        grid.appendChild(el);
+      });
+    });
+  </script>
+</body>
+</html>

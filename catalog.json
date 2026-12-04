@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "updatedAt": "2026-12-04",
+  "packs": [
+    {
+      "id": "ClassicSkinsPack",
+      "name": "Pack Clássico Skate Free",
+      "author": "SKATERmaker",
+      "description": "4 skins extras: Homem-Aranha, CJ, Salsicha e Barbie.",
+      "sizeMB": 10.85,
+      "version": "1.0",
+      "previewUrl": "assets/SkateFree_ClassicSkinsPack.png",
+      "downloadUrl": "https://github.com/SKATERmaker/skate-free-community-skins/releases/download/1.0/SkateFree_ClassicSkinsPack.skts"
+    }
+  ]
+}
